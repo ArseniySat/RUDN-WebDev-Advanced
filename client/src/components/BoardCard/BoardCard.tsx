@@ -12,7 +12,7 @@ type BoardCardProps = {
 export function BoardCard({ id, title, isDone, onDelete }: BoardCardProps) {
   const queryClient = useQueryClient();
 
-  const { mutate: toggleDone, isPending: toggling } = useMutation({
+  const { mutate: toggleDone, isPending: toggling, error } = useMutation({
     mutationFn: (newDone: boolean) => toggleDoneCard(id, newDone),
     onSuccess: () => {
       return queryClient.invalidateQueries({ queryKey: ["cards"] });
@@ -41,6 +41,11 @@ export function BoardCard({ id, title, isDone, onDelete }: BoardCardProps) {
           ✕
         </button>
       </div>
+      {error && (
+        <p className={styles.error} role="alert">
+          {error instanceof Error ? error.message : "Ошибка при обновлении"}
+        </p>
+      )}
     </div>
   );
 }
