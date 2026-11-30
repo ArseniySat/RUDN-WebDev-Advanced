@@ -1,10 +1,10 @@
 import express from 'express';
 import type { NextFunction, Request, Response } from 'express';
-import { cardsRouter } from './routes/cards.router.ts';
+import { cardsRouter } from './routes/cards.routes.ts';
 const app = express();
 
 app.use(express.json());
-app.use(cardsRouter);
+app.use('/cards', cardsRouter);
 
 // Общий обработчик 404 — после всех роутов
 app.use((req: Request, res: Response) => {
