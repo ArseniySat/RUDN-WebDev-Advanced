@@ -16,6 +16,13 @@ export async function createCard(title: string): Promise<Card> {
   return response.json();
 }
 
+export async function deleteCard(id: string): Promise<void> {
+  const response = await fetch(`/api/cards/${id}`, {
+    method: "DELETE",
+  });
+  if (!response.ok) throw new Error("Не удалось удалить карточку");
+}
+
 export async function toggleDoneCard(id: string, isDone: boolean): Promise<Card> {
   const response = await fetch(`/api/cards/${id}`, {
     method: "PATCH",
