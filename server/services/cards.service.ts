@@ -49,3 +49,14 @@ export async function deleteCard(id: string): Promise<boolean> {
 
     return newCards.length !== before;
 }
+
+export async function toggleCardDone(id: string, isDone: boolean): Promise<Card | null> {
+    const card = cards.find(c => c.id === id);
+
+    if (!card) {
+        return null;
+    }
+
+    card.isDone = isDone;
+    return card;
+}
