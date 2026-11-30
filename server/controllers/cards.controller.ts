@@ -1,26 +1,26 @@
 import { createCard, deleteCard, getAllCards } from "../services/cards.service.ts";
 import type { Request, Response } from "express";
 
-export function get(req: Request, res: Response) {
-    const ourCards = getAllCards();
+export async function get(req: Request, res: Response) {
+    const ourCards = await getAllCards();
     
     res.json(ourCards);
 }
 
-export function post(req: Request, res: Response) {
+export async function post(req: Request, res: Response) {
     const title = req.body.title;
-    const newCard = createCard(title);
+    const newCard = await createCard(title);
 
     res.status(201).json(newCard);
 }
 
-export function remove(
+export async function remove(
     req: Request<{ id: string }>,
     res: Response
 ) {
     const id = req.params.id;
 
-    const isDeleted = deleteCard(id);
+    const isDeleted = await deleteCard(id);
 
     if (!isDeleted) {
         res.status(404).json({ error: 'Карточка не найдена' });

@@ -22,11 +22,11 @@ let cards: Card[] = [
 },
 ];
 
-export function getAllCards() {
+export async function getAllCards(): Promise<Card[]> {
     return cards;
 }
 
-export function createCard(title: string) {
+export async function createCard(title: string): Promise<Card> {
     const newCard: Card = {
         id: randomUUID(),
         title,
@@ -39,7 +39,7 @@ export function createCard(title: string) {
     return newCard;
 }
 
-export function deleteCard(id: string) {
+export async function deleteCard(id: string): Promise<boolean> {
     const before = cards.length;
     const newCards = cards.filter(
         card => card.id !== id
