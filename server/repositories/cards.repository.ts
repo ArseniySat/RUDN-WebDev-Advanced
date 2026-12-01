@@ -17,7 +17,16 @@ function toCard(row: CardRow): Card {
     };
 }
 
-export async function findAll(): Promise<Card[]> {
+export async function findAll(filterHideDone: boolean): Promise<Card[]> {
+    if (filterHideDone) {
+        const result = await pool.query<CardRow>(
+            "SELECT id, title, is_done, is_urgent FROM cards WHERE is_done = $1 ORDER BY id ASC",
+            [false]
+        );
+
+        return result.rows.map(toCard);
+    }
+
     const result = await pool.query<CardRow>(
         "SELECT id, title, is_done, is_urgent FROM cards ORDER BY id ASC"
     );
