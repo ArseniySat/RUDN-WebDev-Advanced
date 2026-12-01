@@ -18,7 +18,7 @@ function App() {
   const { mutate: deleteCardMutate } = useMutation({
     mutationFn: deleteCard,
     onSuccess: () => {
-      return queryClient.invalidateQueries({ queryKey: ["cards", { hideDone }] });
+      return queryClient.invalidateQueries({ queryKey: ["cards"] });
     },
   });
 
