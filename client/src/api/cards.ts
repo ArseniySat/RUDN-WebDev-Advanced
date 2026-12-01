@@ -1,7 +1,13 @@
 import type { Card } from "../types/card";
 
-export async function fetchCards(): Promise<Card[]> {
-  const response = await fetch("/api/cards");
+export async function fetchCards(hideDone: boolean): Promise<Card[]> {
+  const params = new URLSearchParams();
+  if (hideDone) {
+    params.set("hideDone", "true");
+  }
+  const query = params.toString();
+  const url = query ? `/api/cards?${query}` : "/api/cards";
+  const response = await fetch(url);
   if (!response.ok) throw new Error("Не удалось загрузить карточки");
   return response.json();
 }

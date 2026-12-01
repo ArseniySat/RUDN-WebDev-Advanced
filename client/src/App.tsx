@@ -3,20 +3,22 @@ import { fetchCards, deleteCard } from "./api/cards";
 import { BoardHeader } from "./components/BoardHeader/BoardHeader";
 import { BoardColumn } from "./components/BoardColumn/BoardColumn";
 import { NewCardForm } from "./components/NewCardForm/NewCardForm";
+import { useBoardFiltersStore } from "./store/boardFilters";
 import styles from "./App.module.css";
 
 function App() {
   const queryClient = useQueryClient();
+  const hideDone = useBoardFiltersStore((state) => state.hideDone);
 
   const { data: cards = [], isLoading, isError } = useQuery({
-    queryKey: ["cards"],
-    queryFn: fetchCards,
+    queryKey: ["cards", { hideDone }],
+    queryFn: () => fetchCards(hideDone),
   });
 
   const { mutate: deleteCardMutate } = useMutation({
     mutationFn: deleteCard,
     onSuccess: () => {
-      return queryClient.invalidateQueries({ queryKey: ["cards"] });
+      return queryClient.invalidateQueries({ queryKey: ["cards", { hideDone }] });
     },
   });
 
