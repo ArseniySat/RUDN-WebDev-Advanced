@@ -4,6 +4,7 @@ import styles from "./BoardColumn.module.css";
 
 type Props = {
   cards: Card[];
+  onDeleteCard: (id: string) => void;
 }
 
 export function BoardColumn(props: Props) {
@@ -13,8 +14,11 @@ export function BoardColumn(props: Props) {
       <div className={styles.cards}>
         {props.cards.map(card => 
         <BoardCard 
+          key={card.id}
+          id={card.id}
           title={card.title} 
-          isDone={card.isDone} 
+          isDone={card.isDone}
+          onDelete={props.onDeleteCard}
           />)}
       </div>
     </section>

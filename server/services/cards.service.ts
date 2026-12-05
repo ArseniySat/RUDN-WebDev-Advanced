@@ -1,50 +1,26 @@
-import { randomUUID } from "node:crypto";
+import * as cardsRepository from "../repositories/cards.repository.ts";
 import type { Card } from "../types/card.ts";
 
-let cards: Card[] = [
-    {
-  id: "1",
-  title: "Спроектировать структуру доски",
-  isDone: true,
-  isUrgent: false,
-},
-{
-  id: "2",
-  title: "Подключить доску к серверу",
-  isDone: false,
-  isUrgent: true,
-},
-{
-  id: "3",
-  title: "Добавить фильтр выполненных карточек",
-  isDone: false,
-  isUrgent: false,
-},
-];
+// Временно, до темы 6: пока входа нет, все карточки создаёт один и тот же пользователь.
+// Это id пользователя из seed.sql — после npm run db:reset он всегда равен 1.
+const CURRENT_USER_ID = 1;
 
-export function getAllCards() {
-    return cards;
+export async function getAllCards(filterHideDone: boolean): Promise<Card[]> {
+    return cardsRepository.findAll(filterHideDone);
 }
 
-export function createCard(title: string) {
-    const newCard: Card = {
-        id: randomUUID(),
-        title,
-        isDone: false,
-        isUrgent: false,
-    };
-
-    cards.push(newCard);
-
-    return newCard;
+export async function createCard(title: string): Promise<Card> {
+    return cardsRepository.createCard(title, CURRENT_USER_ID);
 }
 
-export function deleteCard(id: string) {
-    const newCards = cards.filter(
-        card => card.id !== id
-    );
+export async function deleteCard(id: string): Promise<boolean> {
+    const numericId = parseInt(id, 10);
 
-    cards = newCards;
+    return cardsRepository.deleteById(numericId);
+}
 
-    return newCards.length !== cards.length;
+export async function toggleCardDone(id: string, isDone: boolean): Promise<Card | null> {
+    const numericId = parseInt(id, 10);
+
+    return cardsRepository.toggleDone(numericId, isDone);
 }

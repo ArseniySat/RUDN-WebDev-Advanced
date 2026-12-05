@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 
-export function checkCard(
+export function validateNewCard(
     req: Request,
     res: Response,
     next: NextFunction
